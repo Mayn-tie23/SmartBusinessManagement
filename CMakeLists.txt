@@ -16,6 +16,7 @@ add_executable(SmartBusinessManagement
     CSVStorage.cpp
     Transaction.cpp
     FinanceManager.cpp
+    AllocationManager.cpp
 )
 
 # Enable testing
@@ -66,6 +67,7 @@ if(BUILD_TESTING)
         SalesManagerCSVTest.cpp
     )
     add_test(NAME SalesManagerCSVTest COMMAND SalesManagerCSVTest)
+
     # Finance manager tests
     add_executable(FinanceManagerTest
         Transaction.cpp
@@ -74,4 +76,12 @@ if(BUILD_TESTING)
         FinanceManagerTest.cpp
     )
     add_test(NAME FinanceManagerTest COMMAND FinanceManagerTest)
+
+    # Financial allocation tests
+    add_executable(AllocationManagerTest
+        AllocationManager.cpp
+        AllocationManagerTest.cpp
+    )
+    add_test(NAME AllocationManagerTest COMMAND AllocationManagerTest)
+
 endif()
