@@ -6,7 +6,7 @@ int main() {
 
     // Load saved inventory when the application starts
     inventory.loadFromCSV("inventory.csv");
-    inventory.addProduct(Product(101, "Rice", 15.0, 20));
+  
 
     std::cout << "\n--- SMART BUSINESS MANAGEMENT SYSTEM ---\n";
     std::cout << "\nCURRENT INVENTORY\n";
