@@ -54,9 +54,9 @@ const std::vector<Product>& InventoryManager::getProducts() const {
 }
 
 bool InventoryManager::saveToCSV(const std::string& filename) const {
-    saveInventoryToCSV(products, filename);
-    return true;
+    return saveInventoryToCSV(products, filename);
 }
+
 
 bool InventoryManager::loadFromCSV(const std::string& filename) {
     products = loadInventoryFromCSV(filename);
