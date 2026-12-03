@@ -2,6 +2,8 @@
 #include "FinanceWindow.h"
 #include "FinanceManager.h"
 #include "AllocationManager.h"
+#include <QFile>
+#include <QTextStream>
 
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -79,6 +81,30 @@ FinanceWindow::FinanceWindow(QWidget* parent) : QWidget(parent) {
     connect(expensesInput, &QDoubleSpinBox::valueChanged,
         this, [this](double) { updateSummary(); });
 
+
+    // Load income recorded by the Sales window.
+    QFile file("sales_history.csv");
+    double salesIncome = 0.0;
+
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream stream(&file);
+
+        while (!stream.atEnd()) {
+            QString line = stream.readLine();
+            QStringList fields = line.split(',');
+
+            if (fields.size() == 4) {
+                bool valid = false;
+                double amount = fields[3].toDouble(&valid);
+
+                if (valid && amount >= 0)
+                    salesIncome += amount;
+            }
+        }
+    }
+
+    incomeInput->setValue(salesIncome);
+    updateSummary();
     addCategory();
 }
 

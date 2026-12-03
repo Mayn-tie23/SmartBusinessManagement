@@ -1,6 +1,7 @@
 #include "InventoryWindow.h"
 #include "MainWindow.h"
 #include "FinanceWindow.h"
+#include "SalesWindow.h"
 
 #include <QWidget>
 #include <QVBoxLayout>
@@ -58,10 +59,13 @@ void MainWindow::openInventory() {
     window->show();
 }
 
+
 void MainWindow::openSales() {
-    QMessageBox::information(this, "Sales",
-        "Sales interface is coming in Issue #11.");
+    auto* window = new SalesWindow();
+    window->setAttribute(Qt::WA_DeleteOnClose);
+    window->show();
 }
+
 
 void MainWindow::openFinance() {
     auto* window = new FinanceWindow();
