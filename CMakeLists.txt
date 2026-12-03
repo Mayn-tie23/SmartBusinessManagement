@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 
 # Qt6 installation
 list(APPEND CMAKE_PREFIX_PATH "C:/Qt/6.12.0/msvc2022_64")
-find_package(Qt6 REQUIRED COMPONENTS Widgets Graphs)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Graphs Charts)
 
 # 1. Original business application - Thoko's main
 add_executable(SmartBusinessManagement
@@ -65,7 +65,7 @@ add_test(
     COMMAND FinanceUnitTests
 )
 
-# 5. Main dashboard - Issues #9, #10 and #11
+# 5. Main dashboard - Issues #9, #10, #11 and #12
 add_executable(MainGUI
     MainGUI.cpp
     MainWindow.cpp
@@ -81,10 +81,12 @@ add_executable(MainGUI
     SalesWindow.h
     SalesWindow.cpp
     SalesManager.h
+    ReportsWindow.h
+    ReportsWindow.cpp
 )
 
 target_link_libraries(MainGUI
-    PRIVATE Qt6::Widgets
+    PRIVATE Qt6::Widgets Qt6::Charts
 )
 
 # 6. Copy Qt runtime files
