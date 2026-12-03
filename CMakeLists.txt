@@ -83,6 +83,8 @@ add_executable(MainGUI
     SalesManager.h
     ReportsWindow.h
     ReportsWindow.cpp
+    DemoWindow.h
+    DemoWindow.cpp
 )
 
 target_link_libraries(MainGUI

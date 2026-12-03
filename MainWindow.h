@@ -7,9 +7,14 @@ class QPushButton;
 
 class MainWindow : public QMainWindow {
 public:
-    explicit MainWindow(QWidget* parent = nullptr);
+    explicit MainWindow(
+        bool outputMode = false,
+        QWidget* parent = nullptr
+    );
 
 private:
+    bool outputMode;
+
     QPushButton* inventoryButton;
     QPushButton* salesButton;
     QPushButton* financeButton;
@@ -20,4 +25,3 @@ private:
     void openFinance();
     void openReports();
 };
-

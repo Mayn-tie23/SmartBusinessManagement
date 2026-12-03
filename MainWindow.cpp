@@ -2,16 +2,19 @@
 #include "MainWindow.h"
 #include "FinanceWindow.h"
 #include "SalesWindow.h"
-
+#include "ReportsWindow.h"
 #include <QWidget>
 #include <QVBoxLayout>
 #include <QGridLayout>
 #include <QLabel>
 #include <QPushButton>
 #include <QMessageBox>
+#include "DemoWindow.h"
 
-MainWindow::MainWindow(QWidget* parent)
-    : QMainWindow(parent) {
+
+MainWindow::MainWindow(bool outputMode, QWidget* parent)
+    : QMainWindow(parent), outputMode(outputMode) {
+
 
     setWindowTitle("Smart Business Management");
     resize(800, 550);
@@ -54,26 +57,39 @@ MainWindow::MainWindow(QWidget* parent)
 }
 
 void MainWindow::openInventory() {
-    auto* window = new InventoryWindow();
+    QWidget* window = outputMode
+        ? static_cast<QWidget*>(new DemoWindow("Inventory"))
+        : static_cast<QWidget*>(new InventoryWindow());
+
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
-
 
 void MainWindow::openSales() {
-    auto* window = new SalesWindow();
+    QWidget* window = outputMode
+        ? static_cast<QWidget*>(new DemoWindow("Sales"))
+        : static_cast<QWidget*>(new SalesWindow());
+
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
 
-
 void MainWindow::openFinance() {
-    auto* window = new FinanceWindow();
+    QWidget* window = outputMode
+        ? static_cast<QWidget*>(new DemoWindow("Finance"))
+        : static_cast<QWidget*>(new FinanceWindow());
+
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
 
 void MainWindow::openReports() {
-    QMessageBox::information(this, "Reports",
-        "Reports interface is coming in Issue #12.");
+    QWidget* window = outputMode
+        ? static_cast<QWidget*>(new DemoWindow("Reports"))
+        : static_cast<QWidget*>(new ReportsWindow());
+
+    window->setAttribute(Qt::WA_DeleteOnClose);
+    window->show();
 }
+
+
