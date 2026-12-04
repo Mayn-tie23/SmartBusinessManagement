@@ -3,6 +3,7 @@
 #include <QWidget>
 #include "InventoryManager.h"
 #include "SalesManager.h"
+#include <memory>
 
 class QTableWidget;
 class QPushButton;
@@ -13,7 +14,7 @@ public:
 
 private:
     InventoryManager inventory;
-    SalesManager* sales{};
+    std::unique_ptr<SalesManager> sales;
     QTableWidget* table{};
     QPushButton* sellButton{};
     QPushButton* historyButton{};
