@@ -83,7 +83,6 @@ FinanceWindow::FinanceWindow(QWidget* parent) : QWidget(parent) {
     resultLabel = new QLabel("Add transactions and set allocation percentages.", this);
     resultLabel->setWordWrap(true);
     main->addWidget(percentageSummary);
-    main->addWidget(calculateButton);
     main->addWidget(resultLabel);
 
     connect(addButton, &QPushButton::clicked, this, [this] { addTransaction(); });
