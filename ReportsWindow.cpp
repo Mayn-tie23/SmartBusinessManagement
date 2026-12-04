@@ -2,7 +2,12 @@
 #include "FinanceManager.h"
 #include "InventoryManager.h"
 #include "SalesManager.h"
-#include <QCategoryAxis>
+#include <QtCharts/QCategoryAxis>
+#include <QtCharts/QChart>
+#include <QtCharts/QLineSeries>
+#include <QtCharts/QChartView>
+#include <QtCharts/QValueAxis>
+using namespace QtCharts;
 #include <QChartView>
 #include <QFile>
 #include <QLabel>
