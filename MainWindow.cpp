@@ -7,6 +7,7 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QPushButton>
+#include <QVBoxLayout>
 #include <QWidget>
 
 MainWindow::MainWindow(bool outputMode, QWidget* parent)
@@ -29,7 +30,6 @@ MainWindow::MainWindow(bool outputMode, QWidget* parent)
     salesButton = new QPushButton("Sales", page);
     financeButton = new QPushButton("Finance", page);
     reportsButton = new QPushButton("Reports", page);
-
     grid->addWidget(inventoryButton, 0, 0);
     grid->addWidget(salesButton, 0, 1);
     grid->addWidget(financeButton, 1, 0);
@@ -47,19 +47,16 @@ void MainWindow::openInventory() {
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
-
 void MainWindow::openSales() {
     auto* window = new SalesWindow();
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
-
 void MainWindow::openFinance() {
     auto* window = new FinanceWindow();
     window->setAttribute(Qt::WA_DeleteOnClose);
     window->show();
 }
-
 void MainWindow::openReports() {
     auto* window = new ReportsWindow();
     window->setAttribute(Qt::WA_DeleteOnClose);
