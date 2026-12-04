@@ -7,6 +7,8 @@
 #include <QFile>
 #include <QHeaderView>
 #include <QInputDialog>
+#include <QAbstractItemView>
+#include "Sale.h"
 #include <QMessageBox>
 #include <QPushButton>
 #include <QTableWidget>
