@@ -3,6 +3,7 @@
 #include "Transaction.h"
 
 #include <QComboBox>
+#include <QAbstractItemView>
 #include <QDate>
 #include <QDoubleSpinBox>
 #include <QFile>
@@ -38,7 +39,6 @@ FinanceWindow::FinanceWindow(QWidget* parent) : QWidget(parent) {
     amountInput = new QDoubleSpinBox(this);
     amountInput->setRange(0.01, 1000000000.0);
     amountInput->setDecimals(2);
-    amountInput->setPrefix("$ ");
 
     categoryInput = new QLineEdit(this);
     categoryInput->setPlaceholderText("e.g. Sales, Rent, Utilities");
@@ -166,11 +166,11 @@ void FinanceWindow::refreshSummary() {
     const double expenses = finance.calculateExpenses();
     const double profit = finance.calculateNetProfit();
 
-    incomeLabel->setText(QString("Total Income: $%1").arg(income, 0, 'f', 2));
-    expensesLabel->setText(QString("Total Expenses: $%1").arg(expenses, 0, 'f', 2));
+    incomeLabel->setText(QString("Total Income: %1").arg(income, 0, 'f', 2));
+    expensesLabel->setText(QString("Total Expenses: %1").arg(expenses, 0, 'f', 2));
     profitLabel->setText(profit >= 0
-        ? QString("Net Profit: $%1").arg(profit, 0, 'f', 2)
-        : QString("Net Loss: $%1").arg(-profit, 0, 'f', 2));
+        ? QString("Net Profit: %1").arg(profit, 0, 'f', 2)
+        : QString("Net Loss: %1").arg(-profit, 0, 'f', 2));
 }
 
 void FinanceWindow::addAllocationCategory() {
@@ -233,7 +233,7 @@ void FinanceWindow::calculateAllocation() {
     const auto amounts = allocation.allocate(profit);
     QString output = "Allocation Results\n";
     for (const auto& item : amounts) {
-        output += QString("%1: $%2\n")
+        output += QString("%1: %2\n")
             .arg(QString::fromStdString(item.first))
             .arg(item.second, 0, 'f', 2);
     }
