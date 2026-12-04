@@ -12,7 +12,6 @@ class QTableWidget;
 class QVBoxLayout;
 
 class FinanceWindow : public QWidget {
-    Q_OBJECT
 public:
     explicit FinanceWindow(QWidget* parent = nullptr);
 
