@@ -1,22 +1,34 @@
 ﻿#include <iostream>
-#include <vector>
-#include "Product.h"
+#include "InventoryManager.h"
 
 int main() {
-    std::cout << "--- Testing CSV Loading ---\n\n";
+    InventoryManager inventory;
 
-    
-    std::vector<Product> myInventory = loadInventoryFromCSV("inventory.csv");
+    // Load saved inventory when the application starts
+    inventory.loadFromCSV("inventory.csv");
+  
 
-    
-    if (!myInventory.empty()) {
-        std::cout << "\nInventory List:\n";
-        for (const auto& p : myInventory) {
-            std::cout << "ID: " << p.getId()
-                << " | Name: " << p.getName()
-                << " | Price: $" << p.getPrice()
-                << " | Stock: " << p.getQuantity() << "\n";
+    std::cout << "\n--- SMART BUSINESS MANAGEMENT SYSTEM ---\n";
+    std::cout << "\nCURRENT INVENTORY\n";
+
+    if (inventory.getProducts().empty()) {
+        std::cout << "No products available.\n";
+    } else {
+        for (const auto& product : inventory.getProducts()) {
+            std::cout << "ID: " << product.getId()
+                      << " | Name: " << product.getName()
+                      << " | Price: $" << product.getPrice()
+                      << " | Quantity: " << product.getQuantity()
+                      << '\n';
         }
+    }
+
+    // Save inventory before exiting
+    if (inventory.saveToCSV("inventory.csv")) {
+        std::cout << "\nInventory saved successfully.\n";
+    } else {
+        std::cout << "\nError saving inventory.\n";
+        return 1;
     }
 
     return 0;
