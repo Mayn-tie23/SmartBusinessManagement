@@ -23,7 +23,7 @@ SalesWindow::SalesWindow(QWidget* parent) : QWidget(parent) {
     resize(700, 450);
 
     inventory.loadFromCSV("inventory.csv");
-    sales = new SalesManager(inventory);
+    sales = std::make_unique<SalesManager>(inventory);
 
     if (QFile::exists("sales.csv") && !sales->loadFromCSV("sales.csv"))
         QMessageBox::warning(this, "Sales data", "sales.csv could not be loaded.");
@@ -114,7 +114,7 @@ void SalesWindow::sellProduct() {
             "The sale and inventory were saved, but sales income could not be added to transactions.csv.");
     } else {
         QMessageBox::information(this, "Sale completed",
-            QString("Sale total: $%1\nStock and finance records updated.").arg(total, 0, 'f', 2));
+            QString("Sale total: %1\nStock and finance records updated.").arg(total, 0, 'f', 2));
     }
     refreshTable();
 }
@@ -127,7 +127,7 @@ void SalesWindow::showHistory() {
     }
     QString output;
     for (const auto& sale : history) {
-        output += QString("Sale %1 | Product %2 | Qty %3 | Total $%4 | %5\n")
+        output += QString("Sale %1 | Product %2 | Qty %3 | Total %4 | %5\n")
             .arg(sale.getSaleId()).arg(sale.getProductId()).arg(sale.getQuantity())
             .arg(sale.getTotal(), 0, 'f', 2)
             .arg(QString::fromStdString(sale.getDate()));
