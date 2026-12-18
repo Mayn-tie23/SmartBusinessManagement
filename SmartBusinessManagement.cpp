@@ -1,18 +1,16 @@
-﻿#include <iostream>
 #include "InventoryManager.h"
+#include <iostream>
 
 int main() {
     InventoryManager inventory;
-
-    // Load saved inventory when the application starts
-    inventory.loadFromCSV("inventory.csv");
-  
+    if (!inventory.loadFromCSV("inventory.csv")) {
+        std::cerr << "Warning: inventory.csv could not be loaded. Starting with an empty inventory.\n";
+    }
 
     std::cout << "\n--- SMART BUSINESS MANAGEMENT SYSTEM ---\n";
     std::cout << "\nCURRENT INVENTORY\n";
-
     if (inventory.getProducts().empty()) {
-        std::cout << "No products available.\n";
+        std::cout << "No products available. Add products through the Qt GUI or your inventory CSV file.\n";
     } else {
         for (const auto& product : inventory.getProducts()) {
             std::cout << "ID: " << product.getId()
@@ -22,14 +20,6 @@ int main() {
                       << '\n';
         }
     }
-
-    // Save inventory before exiting
-    if (inventory.saveToCSV("inventory.csv")) {
-        std::cout << "\nInventory saved successfully.\n";
-    } else {
-        std::cout << "\nError saving inventory.\n";
-        return 1;
-    }
-
+    std::cout << "\nBackend startup check completed.\n";
     return 0;
 }
