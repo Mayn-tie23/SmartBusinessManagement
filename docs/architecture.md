@@ -19,7 +19,7 @@ The backend is intentionally buildable and testable without Qt. When Qt 6 Widget
 
 ## 3. Main dependencies and data flow
 
-1. InventoryManager owns the in-memory product collection and uses CSVStorage for persistence.
+1. InventoryManager owns the in-memory product collection and uses the inventory CSV loading and saving functions for persistence.
 2. SalesManager uses InventoryManager to check product availability and update stock when recording a sale.
 3. FinanceManager stores income and expense transactions and calculates income, expenses and net profit.
 4. AllocationManager accepts category percentages and returns allocated amounts when the configured percentages total 100% and the amount is valid.
