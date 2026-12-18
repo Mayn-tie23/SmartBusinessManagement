@@ -21,7 +21,7 @@ The system provides a backend that can be built without a graphical toolkit. An 
 | Requirement | Current implementation |
 |---|---|
 | Add, remove and update products | Implemented in InventoryManager and GUI inventory window |
-| Save and load inventory | Implemented with CSV storage |
+| Save and load inventory | Implemented using inventory-specific CSV loading and saving functions |
 | Record sales and calculate totals | Implemented in SalesManager |
 | Reduce stock after a sale | Implemented in SalesManager |
 | Save and load sales | Implemented with CSV storage |
@@ -52,6 +52,7 @@ The system provides a backend that can be built without a graphical toolkit. An 
 ## 6. Build and test
 
 See the root [README.md](../README.md) for backend build instructions, test commands and the optional Qt GUI build steps.
+The project defines seven automated backend test targets. On the reviewed macOS build, all seven tests passed.
 
 ## 7. Expected demonstration
 
