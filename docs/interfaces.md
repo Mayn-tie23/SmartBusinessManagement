@@ -1,10 +1,12 @@
 
 # Smart Business Management System
-## Class Interfaces
+## Implemented Class Interfaces
 
 ## 1. Overview
 
-This document defines the proposed C++17 interfaces for the Inventory, Sales, Finance, Analytics, Storage and GUI modules.
+This document describes the implemented C++17 interfaces for the Inventory, Sales, Finance, Allocation, CSV Storage and optional Qt GUI modules.
+
+The interfaces below reflect the current project header files.
 
 ## 2. Inventory Module
 
@@ -31,7 +33,7 @@ public:
     bool isLowStock() const;
 };
 
-void saveInventoryToCSV(
+bool saveInventoryToCSV(
     const std::vector<Product>& inventory,
     const std::string& filename);
 
@@ -41,7 +43,7 @@ std::vector<Product> loadInventoryFromCSV(
 
 ### InventoryManager.h
 
-Manages products and inventory records.
+Manages the in-memory product collection and inventory operations.
 
 ```cpp
 class InventoryManager {
@@ -63,12 +65,14 @@ public:
 
 ### Sale.h
 
-Represents a sales transaction.
+Represents an individual sale.
 
 ```cpp
 class Sale {
 private:
-    int saleId, productId, quantity;
+    int saleId;
+    int productId;
+    int quantity;
     double unitPrice;
     std::string date;
 
@@ -86,7 +90,7 @@ public:
 
 ### SalesManager.h
 
-Records sales and updates stock.
+Records sales, checks inventory and manages sales records.
 
 ```cpp
 class SalesManager {
@@ -108,17 +112,21 @@ public:
 
 ### Transaction.h
 
-Stores income and expense records.
+Represents an income or expense transaction.
 
 ```cpp
-enum class TransactionType { Income, Expense };
+enum class TransactionType {
+    Income,
+    Expense
+};
 
 class Transaction {
 private:
     int id;
     TransactionType type;
     double amount;
-    std::string category, date;
+    std::string category;
+    std::string date;
 
 public:
     Transaction(int id, TransactionType type,
@@ -134,7 +142,7 @@ public:
 
 ### FinanceManager.h
 
-Calculates income, expenses and profit or loss.
+Stores financial transactions and calculates financial totals.
 
 ```cpp
 class FinanceManager {
@@ -154,7 +162,7 @@ public:
 
 ### AllocationManager.h
 
-Distributes available funds using user percentages.
+Validates category percentages and calculates allocation amounts.
 
 ```cpp
 class AllocationManager {
@@ -162,40 +170,18 @@ private:
     std::map<std::string, double> percentages;
 
 public:
-    bool setPercentage(const std::string& category,
-                       double percentage);
+    bool setPercentage(const std::string& category, double percentage);
     bool validatePercentages() const;
-    std::map<std::string, double> allocate(double amount) const;
-    const std::map<std::string, double>&
-        getPercentages() const;
+    std::map<std::string, double> allocate(double netProfit) const;
+    const std::map<std::string, double>& getPercentages() const;
 };
 ```
 
-## 5. Analytics Module
-
-### PerformanceAnalyzer.h
-
-Analyzes growth, decline and stability.
-
-```cpp
-enum class PerformanceStatus { Growth, Decline, Stable };
-
-class PerformanceAnalyzer {
-public:
-    double calculatePercentageChange(
-        double previous, double current) const;
-    PerformanceStatus analyze(
-        double previous, double current) const;
-    std::vector<double> calculateTrend(
-        const std::vector<double>& values) const;
-};
-```
-
-## 6. CSV Storage Module
+## 5. CSV Storage Module
 
 ### CSVStorage.h
 
-Provides shared CSV reading and writing functions.
+Provides shared functions for reading and writing CSV rows.
 
 ```cpp
 class CSVStorage {
@@ -209,78 +195,161 @@ public:
 };
 ```
 
-## 7. GUI Module
+Inventory also has its own CSV loading and saving functions declared in `Product.h`.
 
-Qt6 provides the graphical interface.
+## 6. GUI Module
+
+The optional desktop interface uses Qt 6 Widgets and Charts.
+
+### MainWindow.h
+
+Provides the main application window and navigation to the other windows.
 
 ```cpp
-// MainWindow.h
 class MainWindow : public QMainWindow {
 public:
-    explicit MainWindow(QWidget* parent = nullptr);
-    void showInventory();
-    void showSales();
-    void showFinance();
-    void showReports();
-};
+    explicit MainWindow(bool outputMode = false,
+                        QWidget* parent = nullptr);
 
-// InventoryWindow.h
-class InventoryWindow : public QWidget {
 private:
-    InventoryManager& inventory;
-public:
-    explicit InventoryWindow(
-        InventoryManager& inventory, QWidget* parent = nullptr);
-    void refreshProducts();
-};
+    bool outputMode;
+    QPushButton* inventoryButton{};
+    QPushButton* salesButton{};
+    QPushButton* financeButton{};
+    QPushButton* reportsButton{};
 
-// SalesWindow.h
-class SalesWindow : public QWidget {
-private:
-    SalesManager& sales;
-public:
-    explicit SalesWindow(
-        SalesManager& sales, QWidget* parent = nullptr);
-    void refreshSales();
-};
-
-// FinanceWindow.h
-class FinanceWindow : public QWidget {
-private:
-    FinanceManager& finance;
-public:
-    explicit FinanceWindow(
-        FinanceManager& finance, QWidget* parent = nullptr);
-    void refreshFinances();
-};
-
-// ReportsWindow.h
-class ReportsWindow : public QWidget {
-public:
-    explicit ReportsWindow(QWidget* parent = nullptr);
-    void displayRevenueGraph(const std::vector<double>& values);
-    void displayProfitGraph(const std::vector<double>& values);
+    void openInventory();
+    void openSales();
+    void openFinance();
+    void openReports();
 };
 ```
 
-## 8. Module Dependencies
+### InventoryWindow.h
 
-| Module | Depends On |
-|--------|------------|
-| Inventory | Product, CSV |
-| Sales | Sale, Inventory |
-| Finance | Transaction, Sales |
-| Allocation | Financial values |
-| Analytics | Sales, Finance |
-| GUI | Business modules |
+Provides inventory management controls and displays products.
 
-## 9. Integration and Testing
+```cpp
+class InventoryWindow : public QWidget {
+public:
+    explicit InventoryWindow(QWidget* parent = nullptr);
 
-- Use C++17 and follow agreed interfaces.
-- Keep business logic separate from the GUI.
-- Validate stock, sales and financial calculations.
-- Prevent duplicate transactions and double-counted revenue.
-- Ensure allocation percentages total 100%.
-- Test CSV loading, saving and error handling.
-- Test growth, decline and stability calculations.
-- Use GitHub branches and Pull Requests.
+private:
+    InventoryManager inventory;
+    QTableWidget* productTable{};
+    QPushButton* addButton{};
+    QPushButton* stockButton{};
+    QPushButton* removeButton{};
+    QPushButton* saveButton{};
+    QPushButton* loadButton{};
+
+    void refreshTable();
+    void addProduct();
+    void updateStock();
+    void removeProduct();
+    void saveInventory();
+    void loadInventory();
+};
+```
+
+### SalesWindow.h
+
+Provides sales operations and sales history.
+
+```cpp
+class SalesWindow : public QWidget {
+public:
+    explicit SalesWindow(QWidget* parent = nullptr);
+
+private:
+    InventoryManager inventory;
+    std::unique_ptr<SalesManager> sales;
+    QTableWidget* table{};
+    QPushButton* sellButton{};
+    QPushButton* historyButton{};
+
+    void refreshTable();
+    void sellProduct();
+    void showHistory();
+};
+```
+
+### FinanceWindow.h
+
+Provides transaction entry, financial summaries and allocation controls.
+
+```cpp
+class FinanceWindow : public QWidget {
+public:
+    explicit FinanceWindow(QWidget* parent = nullptr);
+
+private:
+    FinanceManager finance;
+    QComboBox* typeInput{};
+    QDoubleSpinBox* amountInput{};
+    QLineEdit* categoryInput{};
+    QTableWidget* transactionTable{};
+    QVBoxLayout* categoryLayout{};
+    QLabel* incomeLabel{};
+    QLabel* expensesLabel{};
+    QLabel* profitLabel{};
+    QLabel* percentageSummary{};
+    QLabel* resultLabel{};
+
+    void loadTransactions();
+    void addTransaction();
+    void refreshTransactions();
+    void refreshSummary();
+    void addAllocationCategory();
+    void calculateAllocation();
+};
+```
+
+### ReportsWindow.h
+
+Displays sales, revenue and inventory charts.
+
+```cpp
+class ReportsWindow : public QWidget {
+public:
+    explicit ReportsWindow(QWidget* parent = nullptr);
+
+private:
+    QVBoxLayout* mainLayout{};
+
+    void showSalesChart();
+    void showRevenueChart();
+    void showInventoryChart();
+
+    void addLineChart(
+        const QString& title,
+        const QString& seriesName,
+        const QStringList& categories,
+        const QList<double>& values,
+        bool wholeNumbers = false);
+};
+```
+
+## 7. Module Dependencies
+
+| Module | Main dependencies |
+|---|---|
+| Inventory | Product |
+| Sales | Sale, InventoryManager |
+| Finance | Transaction |
+| Allocation | Category percentages and financial values |
+| CSV Storage | String and vector data |
+| GUI | Qt 6 and relevant business modules |
+
+## 8. Integration and Testing
+
+- The project uses C++17.
+- Business logic is implemented separately from the Qt interface.
+- Inventory and sales operations validate product availability and stock.
+- FinanceManager records income and expense transactions.
+- AllocationManager validates percentage totals before calculating distributions.
+- CSV functions provide local data persistence.
+- The backend is tested independently of Qt.
+- Seven automated backend test targets are configured in CMake.
+
+The project does not currently implement a separate PerformanceAnalyzer class or a dedicated monthly analytics module.

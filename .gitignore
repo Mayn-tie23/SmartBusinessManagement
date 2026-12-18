@@ -381,3 +381,5 @@ cmake-build-*/
 
 # macOS
 .DS_Store
+# Local CMake build directories
+/build-*/
